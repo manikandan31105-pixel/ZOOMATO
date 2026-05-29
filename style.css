@@ -1,0 +1,1385 @@
+/* Base Reset & Core Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.nav {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column; /* Stack text and buttons vertically on smaller screens */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Background Video */
+.nav video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Text Content & Animations */
+.navtext {
+  padding: 20px;
+  max-width: 800px;
+  margin-bottom: 40px; /* Space between text and buttons */
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.navtext h1 {
+  font-size: 4.5rem; /* Using rem/em for better scaling */
+  line-height: 1.1;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+.navtext p {
+  font-size: 1.5rem;
+  opacity: 0.9;
+}
+
+/* App Store Links Container */
+.linkimg1 {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInUp 1s ease-out 0.3s forwards; /* 0.3s delay for sequenced look */
+  opacity: 0; /* Starts hidden until animation kicks in */
+}
+
+.nav-link-img {
+  width: 160px;
+  height: auto; /* Maintains aspect ratio */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Hover Effects */
+.nav-link-img:hover {
+  transform: scale(1.08);
+}
+
+/* --- KEYFRAMES FOR ANIMATION --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablets & Small Desktops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .navtext h1 {
+    font-size: 3.5rem;
+  }
+  .navtext p {
+    font-size: 1.25rem;
+  }
+}
+
+/* Mobile Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none; /* Removes unnecessary line breaks on mobile */
+  }
+
+  .navtext h1 {
+    font-size: 2.5rem; /* Downscaled for mobile screens */
+  }
+
+  .navtext p {
+    font-size: 1.1rem;
+  }
+
+  .linkimg1 {
+    flex-direction: row; /* Keeps them side by side, switch to 'column' if they are too wide */
+    gap: 10px;
+  }
+
+  .nav-link-img {
+    width: 130px; /* Slightly smaller buttons on mobile */
+  }
+}
+
+/* Ultra Small Screens (max-width: 360px) */
+@media (max-width: 360px) {
+  .navtext h1 {
+    font-size: 2rem;
+  }
+  .linkimg1 {
+    flex-direction: column; /* Stack buttons vertically if screen is extremely narrow */
+  }
+}
+
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* --- Base Layout & Structure --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.section-imgbox {
+  min-height: 100vh;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  background-image: url('img/line.avif');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Prevents floating elements from causing horizontal scrolls */
+}
+
+/* Wrapper to manage vertical stacking cleanly */
+.content-wrapper {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* --- Typography & Main Text Entry Animation --- */
+.title {
+  font-size: 3.5rem;
+  color: #cb202d; /* Updated to Zomato's brand red */
+  font-weight: 800;
+  line-height: 1.2;
+  animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.titlepara {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  color: #4f4f4f;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 1s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+/* --- Decorative Floating Images & Behavior --- */
+.floating-img {
+  position: absolute;
+  pointer-events: none; /* Mouse passes through images without interrupting scrolling */
+}
+
+/* Base Sizing definitions */
+.img1, .img2, .img3 { width: 220px; height: auto; }
+.img4, .img5, .img6 { width: 50px; height: auto; }
+
+/* Desktop Coordinate Mapping */
+.img1 { top: 12%; left: 6%; animation: floatY 6s ease-in-out infinite; }
+.img2 { top: 8%; right: 8%; animation: floatY 5s ease-in-out infinite 1s; }
+.img3 { bottom: 10%; right: 5%; animation: floatY 7s ease-in-out infinite 0.5s; }
+.img4 { top: 40%; left: 22%; animation: floatY 4s ease-in-out infinite 1.5s; }
+.img5 { bottom: 12%; left: 10%; animation: floatY 5.5s ease-in-out infinite; }
+.img6 { top: 45%; right: 15%; animation: floatY 4.5s ease-in-out infinite 2s; }
+
+/* --- Stats Cards Section --- */
+.section-iconbox {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 60px;
+  animation: fadeInUp 0.8s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  width: 180px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card i {
+  font-size: 38px;
+  color: #e44e4e;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  font-size: 1.5rem; /* Fixed: was unreadably tiny at 10px */
+  font-weight: 700;
+  color: #1c1c1c;
+  margin-bottom: 4px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #696969;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+
+/* Gentle Floating Action */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablets & Small Desktops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .title { font-size: 2.8rem; }
+  .img1, .img2, .img3 { width: 150px; }
+  .img1 { top: 8%; left: 2%; }
+  .img2 { top: 6%; right: 2%; }
+  .img6 { display: none; } /* Drop redundant small assets to prevent visual clutter */
+}
+
+/* Mobile Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  .section-imgbox {
+    padding: 60px 15px;
+    height: auto; /* Allow section content to stretch dynamically on tall phone screens */
+  }
+
+  .title { font-size: 2.2rem; }
+  .titlepara { font-size: 1rem; }
+
+  /* Hide large background items completely on phones to keep readability clean */
+  .img1, .img2, .img3, .img4, .img5 {
+    display: none;
+  }
+
+  .section-iconbox {
+    margin-top: 40px;
+    gap: 15px;
+  }
+
+  .card {
+    width: calc(50% - 10px); /* Split layout cleanly into 2 columns on mobile grids */
+    min-width: 140px;
+    padding: 20px 15px;
+  }
+}
+
+/* Tiny Mobile Phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .card {
+    width: 100%; /* Switch cards to full-width row layouts on small devices */
+  }
+}
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+
+.section-mobileapp {
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 20px;
+  background-color: rgb(240, 200, 200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* --- Clean, Centered Typography Header --- */
+.header-container {
+  text-align: center;
+  max-width: 650px;
+  margin-bottom: 50px;
+}
+
+.header-container h1 {
+  font-size: 3rem;
+  color: #cb202d; /* Modern brand red */
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.header-container p {
+  font-size: 1.1rem;
+  color: #4f4f4f;
+}
+
+/* --- Core Interaction Wrapper --- */
+.iconbox2 {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 650px; /* Locked height handles explicit desktop spacing rules perfectly */
+}
+
+/* --- Shared Feature Card Parameters --- */
+.feature-card {
+  width: 110px;
+  background-color: #f8f8f8;
+  padding: 12px 8px;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.optionimg {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 6px;
+}
+
+.feature-card h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* --- Matrix Mapping for Large Monitors (Desktop Viewports) --- */
+/* Left Side Positioning */
+.option1 { position: absolute; left: 12%; top: 5%; }
+.option2 { position: absolute; left: 26%; top: 25%; }
+.option3 { position: absolute; left: 12%; top: 52%; }
+.option4 { position: absolute; left: 26%; top: 72%; }
+
+/* Right Side Positioning */
+.option6 { position: absolute; right: 12%; top: 5%; }
+.option5 { position: absolute; right: 26%; top: 25%; }
+.option8 { position: absolute; right: 12%; top: 52%; }
+.option7 { position: absolute; right: 26%; top: 72%; }
+
+/* --- Centerpiece Graphics Layout --- */
+.center-mockup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mobile {
+  width: 100%;
+  height: auto;
+}
+
+.clock {
+  position: absolute;
+  width: 150px;
+ 
+  height: auto;
+  bottom: 120px;
+  right: 90px;
+  background-color: #f8f8f8;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* --- MOBILE & TABLET MEDIA QUERIES --- */
+
+/* For smaller displays/medium tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .option1 { left: 5%; }
+  .option2 { left: 20%; }
+  .option3 { left: 5%; }
+  .option4 { left: 20%; }
+
+  .option6 { right: 5%; }
+  .option5 { right: 20%; }
+  .option8 { right: 5%; }
+  .option7 { right: 20%; }
+}
+
+/* Standard Tablets & Large Mobile Screens (max-width: 900px) */
+@media (max-width: 900px) {
+  .header-container h1 { font-size: 2.2rem; }
+
+  /* Break the absolute layout completely and reorganize into a fluid CSS Grid layout */
+  .iconbox2 {
+    height: auto; 
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    justify-items: center;
+  }
+
+  /* Clear absolute positioning requirements across all cards */
+  .option1, .option2, .option3, .option4,
+  .option5, .option6, .option7, .option8 {
+    position: static;
+  }
+
+  /* Force the central smartphone graphic onto its own centered row underneath the items */
+  .center-mockup {
+    grid-column: span 4;
+    position: relative;
+    top: 0; left: 0;
+    transform: none;
+    margin-top: 40px;
+  }
+}
+
+/* Phones & Compact Mobile Viewports (max-width: 600px) */
+@media (max-width: 600px) {
+  .header-container h1 { font-size: 1.8rem; }
+  .header-container p { font-size: 0.95rem; }
+
+  /* Drop down from a 4-column to a neat 3-column configuration on small screens */
+  .iconbox2 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .center-mockup {
+    grid-column: span 3;
+    width: 270px;
+  }
+
+  .clock {
+    width: 120px;
+    right: -20px;
+  }
+
+  .feature-card {
+    width: 95px;
+    padding: 10px 5px;
+  }
+
+  .optionimg {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Ultra-Compact Smartphone Viewports (max-width: 375px) */
+@media (max-width: 375px) {
+  /* Flatten down to a standard 2-column square layout grid */
+  .iconbox2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .center-mockup {
+    grid-column: span 2;
+  }
+}
+
+
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* --- Core Styles & Resets --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.section-gold {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #000000;
+  color: #fdfcfc;
+  overflow: hidden; /* Encapsulates floating assets safely */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Decorative Assets & Floating Animations --- */
+.img-page img {
+  position: absolute;
+  width: 25%;
+  max-width: 300px;
+  height: auto;
+  bottom: 0;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.page1 { left: 0; animation: gentleFloat 6s ease-in-out infinite; }
+.page2 { right: 0; animation: gentleFloat 6s ease-in-out infinite 1.5s; }
+
+.img-coin img {
+  position: absolute;
+  width: 80px;
+  height: auto;
+  pointer-events: none;
+}
+
+.coin1 { top: 10%; left: 8%; animation: coinBob 4s ease-in-out infinite; }
+.coin2 { top: 15%; right: 12%; animation: coinBob 5s ease-in-out infinite 0.7s; }
+.coin3 { bottom: 15%; right: 20%; animation: coinBob 4.5s ease-in-out infinite 1.2s; }
+
+/* --- Central Branding Block --- */
+.goldbox {
+  margin-bottom: 50px;
+  z-index: 5;
+  animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.gold-logo {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+.gold-tagline {
+  font-size: 1.5rem;
+  margin-top: 20px;
+  color: #ffca28; /* Polished golden hue */
+  font-weight: 500;
+}
+
+.gold-title {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  margin-top: 15px;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  background-size: 200% auto;
+  animation: shine 4s linear infinite;
+}
+
+/* --- Premium Offers Grid System --- */
+.gold-offer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  z-index: 5;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.gold-card {
+  background: linear-gradient(145deg, #111111, #1a1a1a);
+  border: 1px solid #332a15;
+  padding: 25px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  flex: 1; /* Equal expansion distribution */
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+
+.gold-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffca28;
+}
+
+.gold-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.gold-card-flex {
+  margin-left: 20px;
+  text-align: left;
+}
+
+.gold-card-flex h3 {
+  font-size: 1.3rem;
+  color: #e0e0e0;
+  margin-bottom: 4px;
+}
+
+.gold-card-flex p {
+  font-size: 0.95rem;
+  color: #ffca28;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes coinBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablets & Small Laptops (max-width: 991px) */
+@media (max-width: 991px) {
+  .gold-tagline { font-size: 1.3rem; }
+  .gold-title { font-size: 1.8rem; }
+  
+  .gold-offer {
+    max-width: 700px;
+    gap: 20px;
+  }
+  
+  .gold-card {
+    padding: 20px;
+  }
+  
+  .gold-card img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Mobile Layout Transitions (max-width: 768px) */
+@media (max-width: 768px) {
+  .section-gold {
+    padding: 60px 16px;
+  }
+
+  /* Drop out complex background details to maximize mobile viewport space */
+  .coin1, .coin2, .coin3, .img-page {
+    display: none;
+  }
+
+  /* Transition dual cards from layout columns into single stack rows */
+  .gold-offer {
+    flex-direction: column;
+    align-items: center;
+    max-width: 450px;
+  }
+
+  .gold-card {
+    width: 100%;
+  }
+}
+
+/* Compact Screens (max-width: 480px) */
+@media (max-width: 480px) {
+  .gold-logo { max-width: 280px; }
+  .gold-tagline { font-size: 1.1rem; }
+  .gold-title { font-size: 1.5rem; }
+
+  .gold-card {
+    flex-direction: column; /* Center alignment inside cards for narrow mobile profiles */
+    text-align: center;
+    padding: 20px 15px;
+  }
+
+  .gold-card-flex {
+    margin-left: 0;
+    margin-top: 15px;
+    text-align: center;
+  }
+  
+  .gold-card-flex h3 { font-size: 1.15rem; }
+  .gold-card-flex p { font-size: 0.85rem; }
+}
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+
+.section-link {
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.section-link h2 {
+  font-size: 5.5rem; /* Scales smoothly across sizes */
+  font-weight: 900;
+  color: #1c1c1c;
+  line-height: 1;
+  text-transform: lowercase;
+  letter-spacing: -2px;
+  margin-bottom: 5px;
+  animation: fadeInDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.section-link .subtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #828282;
+  margin-bottom: 50px;
+  animation: fadeIn 1s ease-out 0.2s both;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* --- Card Flex Container Layout --- */
+.linkbox {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch; /* Forces equal height columns */
+  gap: 30px;
+}
+
+/* --- Interactive Feature Card Design --- */
+.linkcard {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 30px 20px;
+  flex: 1; /* Distributed layout allocation */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  
+  /* Smooth scale-back execution */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.4s ease;
+  
+  /* Entry Pop Animation Parameters */
+  animation: cardEntry 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.1) both;
+}
+
+/* Staggered load delays for clean cascading effect */
+.linkcard:nth-child(1) { animation-delay: 0.2s; }
+.linkcard:nth-child(2) { animation-delay: 0.35s; }
+.linkcard:nth-child(3) { animation-delay: 0.5s; }
+.linkcard:nth-child(4) { animation-delay: 0.65s; }
+
+/* --- Hover Interactivity States --- */
+.linkcard:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.linkimg {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.linkcard h3 {
+  font-size: 1.4rem;
+  color: #1c1c1c;
+  margin-bottom: 12px;
+}
+
+.linkcard p {
+  font-size: 0.95rem;
+  color: #696969;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex-grow: 1; /* Pushes the 'Check it out' anchor link perfectly to the card bottom */
+}
+
+.linkcard a {
+  text-decoration: none;
+  color: #e60f19; /* Updated to Zomato Brand Red */
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease;
+}
+
+.linkcard a i {
+  color: #e60f19 !important;
+}
+
+.linkcard:hover a {
+  gap: 10px; /* Micro-interaction moving the arrow to the right on hover */
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes cardEntry {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Medium/Small Laptops and Desktops (max-width: 1100px) */
+@media (max-width: 1100px) {
+  .section-link h2 { font-size: 4.5rem; }
+  .linkbox { gap: 20px; }
+  .linkcard { padding: 25px 15px; }
+}
+
+/* Tablets & iPads (max-width: 850px) */
+@media (max-width: 850px) {
+  .section-link h2 { font-size: 4rem; }
+  
+  /* Switch from a full 4-column row to a stable 2x2 grid */
+  .linkbox {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+}
+
+/* Mobile Devices (max-width: 550px) */
+@media (max-width: 550px) {
+  .section-link { padding: 40px 15px; }
+  .section-link h2 { font-size: 3rem; }
+  
+  .section-link .subtitle { 
+    font-size: 0.95rem; 
+    margin-bottom: 35px;
+  }
+  
+  .mobile-only {
+    display: inline; /* Wraps the text safely on narrow screens */
+  }
+
+  /* Transition into vertical column card list */
+  .linkbox {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .linkcard {
+    padding: 30px 20px;
+  }
+  
+  .linkcard:hover {
+    transform: translateY(-5px); /* Reduce scale/lift intensity for responsive touch monitors */
+  }
+}
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* --- Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.section-qrcode {
+  width: 90%;
+  max-width: 1100px;
+  min-height: 500px;
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  margin: 100px auto;
+  border-radius: 30px;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fbdbdc;
+  box-shadow: 0 15px 35px rgba(239, 155, 155, 0.25);
+  overflow: hidden;
+  
+  /* Section Entry Fade */
+  animation: sectionReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* --- Left Column: Text Formatting & Layout --- */
+.qrcodetext {
+  flex: 1;
+  padding: 20px;
+  text-align: left; /* Switched to left align for a premium, asymmetrical look */
+}
+
+.qrcodetext h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #1c1c1c;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.qrcodetext .qr-subtext {
+  font-size: 1.2rem;
+  color: #363636;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.qr-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.qr-img-link {
+  width: 150px;
+  height: auto;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+
+.qr-img-link:hover {
+  transform: scale(1.06) translateY(-2px);
+}
+
+/* --- Right Column: Mockup and QR Formatting --- */
+.qrcodebox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+.qr-para {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #1c1c1c;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Relative container ensures code asset binds cleanly to the phone image */
+.mockup-container {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qrcode-bg-phone {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.code-graphic {
+  position: absolute;
+  width: 44%; /* Locks size scaling proportionally with the mockup image */
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  
+  /* Attention-grabbing loop pulse animation */
+  animation: qrPulse 3s ease-in-out infinite;
+}
+
+/* --- ANIMATION KEYFRAMES --- */
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qrPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 12px 28px rgba(230, 15, 25, 0.2); /* Soft Zomato brand-red glow */
+  }
+}
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Small Desktops & Laptops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .qrcodetext h1 {
+    font-size: 2.8rem;
+  }
+  .qrcodetext .qr-subtext {
+    font-size: 1.1rem;
+  }
+  .qr-para {
+    font-size: 1.3rem;
+  }
+  .mockup-container {
+    max-width: 280px;
+  }
+}
+
+/* Tablets & Small Display Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  .section-qrcode {
+    flex-direction: column; /* Stacks contents vertically layout flow */
+    text-align: center;
+    padding: 40px 24px;
+    gap: 50px;
+  }
+
+  .qrcodetext {
+    text-align: center;
+    padding: 0;
+  }
+
+  .desktop-only {
+    display: none; /* Removes unwanted breaks inside paragraph flow on tablets */
+  }
+
+  .qr-links {
+    justify-content: center;
+  }
+
+  .qrcodebox {
+    width: 100%;
+  }
+}
+
+/* Compact Smartphones (max-width: 480px) */
+@media (max-width: 480px) {
+  .section-qrcode {
+    width: 95%;
+    margin: 60px auto;
+    padding: 35px 16px;
+    border-radius: 20px;
+  }
+
+  .qrcodetext h1 {
+    font-size: 2.1rem;
+  }
+
+  .qrcodetext .qr-subtext {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .qr-links {
+    flex-direction: column; /* Formats link graphics onto separate clean rows */
+    align-items: center;
+    gap: 12px;
+  }
+
+  .qr-img-link {
+    width: 140px;
+  }
+
+  .qr-para {
+    font-size: 1.15rem;
+  }
+
+  .mockup-container {
+    max-width: 230px;
+  }
+  
+  .code-graphic {
+    border-radius: 8px;
+    padding: 4px;
+  }
+}
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* --- Base Styles & Theme Layout --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.section-footer {
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 60px 20px 30px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Top Branding Block --- */
+.footer-brand {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 40px;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.img-zoofooter {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* --- Multi-Column Flex Grid Layout --- */
+.footer-links-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 180px; /* Forces logical column drops on smaller views */
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.footer-column h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: #9c9c9c;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-column a:hover {
+  color: #ffffff;
+  transform: translateX(3px); /* Interactive slide reveal indicator on hover */
+}
+
+/* --- Social Icons & App Badges Elements --- */
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.social-icons a {
+  color: #ffffff;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+  color: #cb202d; /* Brands red highlighting indicator */
+}
+
+.store-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link-img {
+  width: 130px;
+  height: auto;
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.footer-link-img:hover {
+  transform: scale(1.04);
+}
+
+/* --- Divider Line and Disclaimer Styling --- */
+.footer-divider {
+  border: 0;
+  height: 1px;
+  background-color: #272727;
+  margin-bottom: 25px;
+}
+
+.footer-disclaimer {
+  font-size: 0.75rem;
+  color: #7c7c7c;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* --- SCROLL/ENTRY ANIMATIONS --- */
+.animate-col {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: slideUpIn 0.6s ease-out forwards;
+}
+
+/* Staggering delays across distinct text groups */
+.footer-column:nth-child(1) { animation-delay: 0.1s; }
+.footer-column:nth-child(2) { animation-delay: 0.2s; }
+.footer-column:nth-child(3) { animation-delay: 0.3s; }
+.footer-column:nth-child(4) { animation-delay: 0.4s; }
+.footer-column:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Medium Layout Transitions: Tablets (max-width: 900px) */
+@media (max-width: 900px) {
+  .footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Forms geometric 3-column rows */
+    gap: 40px;
+  }
+  
+  .social-column {
+    grid-column: span 3; /* Forces the social and app links to span across the base bottom */
+  }
+
+  .store-badges {
+    flex-direction: row; /* Aligns app download links side-by-side on mobile devices */
+    gap: 15px;
+  }
+}
+
+/* Small Smartphone Viewports (max-width: 550px) */
+@media (max-width: 550px) {
+  .section-footer {
+    padding: 40px 15px 20px 15px;
+  }
+
+  .footer-brand {
+    justify-content: center; /* Center aligns logo text layout on phone displays */
+    margin-bottom: 30px;
+  }
+
+  .footer-links-grid {
+    grid-template-columns: repeat(2, 1fr); /* Collapses structure into a 2-column setup */
+    gap: 30px;
+  }
+
+  .social-column {
+    grid-column: span 2;
+  }
+}
+
+/* Ultra-Narrow Viewports (max-width: 380px) */
+@media (max-width: 380px) {
+  .footer-links-grid {
+    grid-template-columns: 1fr; /* Flattens everything into a single straight line stack */
+  }
+
+  .social-column {
+    grid-column: span 1;
+  }
+  
+  .store-badges {
+    flex-direction: column;
+  }
+}
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+/* 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
